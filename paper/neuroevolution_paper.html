@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>基於神經演化之動態平台生存遊戲 AI 研究：以 Don't Trust the Floor 為例</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", sans-serif;
+      color: #1e293b;
+      line-height: 1.65;
+      font-size: 10.5pt;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1.title {
+      font-size: 17pt;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 11pt;
+      color: #475569;
+      margin: 0 0 8px 0;
+      font-style: italic;
+    }
+    .meta {
+      font-size: 9.5pt;
+      color: #64748b;
+    }
+    .abstract-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      margin: 14px 0 18px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .abstract-box h2 {
+      margin-top: 0;
+      font-size: 11.5pt;
+      color: #1e3a8a;
+      border: none;
+      padding: 0;
+    }
+    .keywords {
+      font-size: 9.5pt;
+      color: #334155;
+      margin-top: 6px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      color: #1e3a8a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #0f172a;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 8px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .figure {
+      text-align: center;
+      margin: 12px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .figure img {
+      max-width: 96%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .caption {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+    code {
+      font-family: "Consolas", monospace;
+      background-color: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9pt;
+    }
+    .formula {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 7px 12px;
+      margin: 8px 0;
+      font-family: "Consolas", monospace;
+      font-size: 9.5pt;
+      text-align: center;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1 class="title">基於神經演化之動態平台生存遊戲 AI 研究：<br/>以 <em>Don't Trust the Floor</em> 為例</h1>
+    <div class="subtitle">Neuroevolution for Dynamic Platform Survival Games: A Case Study on Don't Trust the Floor</div>
+    <div class="meta">環境：Python 3.11 (uv .venv) · NumPy 2.4.6 · Pygame 2.6.1 ｜ 實驗日期：2026-12-12</div>
+  </div>
+
+  <div class="abstract-box">
+    <h2>1. 摘要 (Abstract)</h2>
+    <p>
+      本研究設計並實作一款名為 <strong>Don't Trust the Floor</strong> 的 2D 動態平台生存遊戲環境，並採用<strong>神經演化（Neuroevolution）</strong>方法，結合前饋神經網路（MLP）與遺傳演算法（Genetic Algorithm），在無須梯度反向傳播與人工標註資料的情況下，訓練人工智慧代理（Agent）學習躲避崩塌地板與收集空中金幣的複合策略。為提升大規模族群模擬效能，系統透過權重張量快取與 <code>np.einsum</code> 進行批次向量化推論，使 30 個世代（每代 60 個個體，共 1,800 次完整模擬）於無頭模式下僅耗時 <strong>12.01 秒</strong>即完成訓練。實驗結果顯示，族群平均適應度由第 1 代的 <strong>76.15</strong> 穩定上升至第 30 代的 <strong>116.37</strong>（成長 52.8%），最佳個體適應度達 <strong>274.90</strong>；在 10 個未見過的測試隨機種子關卡中，演化後 AI 取得平均 <strong>241.93</strong> 分與 <strong>1,616.7</strong> 步存活時間，相較於隨機基準（平均 <strong>54.29</strong> 分、<strong>395.3</strong> 步）提升約 <strong>4.46 倍</strong>適應度與 <strong>4.09 倍</strong>存活時間，證實神經演化於非平穩動態生存控制任務上的有效性。
+    </p>
+    <div class="keywords"><strong>關鍵詞：</strong>神經演化（Neuroevolution）、遺傳演算法（Genetic Algorithm）、前饋神經網路、動態平台遊戲、向量化推論</div>
+  </div>
+
+  <h2>2. 介紹 (Introduction)</h2>
+  <p>
+    在強化學習（Reinforcement Learning）與遊戲 AI 領域中，策略梯度（Policy Gradient）與深度 Q 網路（DQN）常依賴高頻率的梯度更新與大量超參數調校；相對地，<strong>神經演化（Neuroevolution）</strong>直接以演化計算（Evolutionary Computation）搜尋神經網路權重空間，具備無須可微獎勵函數、天然支援多代理平行評估、對稀疏獎勵（Sparse Rewards）較具韌性等優勢。
+  </p>
+  <p>
+    本研究建構的 <strong>Don't Trust the Floor</strong> 是一個具有時間壓力與地形非平穩性的 2D 生存環境：地面由 10 塊獨立地板組成，地板會隨時間週期性進入「警告」狀態並崩塌為致命岩漿坑，同時難度隨存活時間遞增。代理必須同時具備三項能力：(1) 偵測腳下與鄰近地板的危機倒數並即時閃避；(2) 利用跳躍跨越斷裂坑洞；(3) 主動移動收集空中隨機生成的金幣以最大化分數。本研究旨在驗證簡潔的固定拓撲神經演化架構能否從零開始演化出兼具生存與探索能力的控制策略，並透過向量化計算解決族群模擬的效能瓶頸。
+  </p>
+
+  <h2>3. 方法與資料 (Method / Data)</h2>
+
+  <h3>3.1 遊戲環境與資料規格 (Environment &amp; Observation Data)</h3>
+  <p>
+    環境以固定時間步長 <code>dt = 1/60 s</code>（60 FPS）進行決定性物理模擬，畫布尺寸為 <code>800 × 500</code> 像素，每回合最長 45 秒（<code>MAX_STEPS = 2,700</code>）。為確保同代競爭公平性，每一代的所有 60 個代理皆在相同隨機種子生成的地板崩塌序列與金幣位置下同步評估；跨世代則遞增種子（<code>seed = 42 + gen</code>）以避免對單一關卡模式過擬合。每個代理接收 <strong>15 維正規化觀測向量</strong>作為神經網路輸入，如表 1 所示。
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">維度索引</th>
+        <th style="width: 28%;">特徵名稱</th>
+        <th style="width: 18%;">數值範圍</th>
+        <th style="width: 40%;">物理意義與設計目的</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0 – 1</td><td>正規化位置 (x, y)</td><td>[0, 1]</td><td>代理中心點相對於畫布寬高之座標</td></tr>
+      <tr><td>2 – 3</td><td>正規化速度 (vx, vy)</td><td>[-1, 1]</td><td>水平速度與垂直跳躍/墜落速度</td></tr>
+      <tr><td>4</td><td>著地狀態 (on_ground)</td><td>{0, 1}</td><td>判斷目前是否具備起跳條件</td></tr>
+      <tr><td>5 – 9</td><td>局部地板危險度 (offset -2..+2)</td><td>[0, 1]</td><td>腳下與左右各兩格地板之危險程度（安全 0、警告遞增至 0.9、崩塌 1.0）</td></tr>
+      <tr><td>10</td><td>最近安全地板相對距離</td><td>[-1, 1]</td><td>引導早期世代快速尋找可站立的安全區域</td></tr>
+      <tr><td>11 – 12</td><td>最近金幣相對位移 (dx, dy)</td><td>[-1, 1]</td><td>提供主動探索與收集高分金幣之方向線索</td></tr>
+      <tr><td>13 – 14</td><td>左右牆面距離</td><td>[0, 1]</td><td>避免代理卡在畫面邊緣</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 神經網路與適應度函數 (Neural Architecture &amp; Fitness)</h3>
+  <p>
+    每個代理的控制器為四層全連接前饋神經網路（MLP），拓撲結構為 <code>15 → 24 → 12 → 3</code>（共 <code>15×24 + 24 + 24×12 + 12 + 12×3 + 3 = 723</code> 個可演化參數）。隱藏層採用 <code>tanh</code> 激活函數，輸出層採用 <code>sigmoid</code> 激活，當輸出值大於 <code>0.5</code> 時分別觸發左移、右移與跳躍動作。適應度函數同時獎勵生存時間、金幣收集與適度移動探索：
+  </p>
+  <div class="formula">
+    Fitness = 0.1 × steps_survived + 25.0 × coins_collected + min(0.005 × distance_moved, 15.0)
+  </div>
+
+  <h3>3.3 遺傳演算法與向量化加速 (Genetic Algorithm &amp; Vectorization)</h3>
+  <p>
+    族群大小設為 <code>N = 60</code>，每代演化流程包含：(1) <strong>精英保留（Elitism）</strong>：保留適應度最高的 5 名個體直接進入下一代；(2) <strong>錦標賽選擇（Tournament Selection, k = 4）</strong>：隨機抽取 4 個個體取最優者作為親代；(3) <strong>均勻交配（Uniform Crossover, p = 0.75）</strong>：以 50% 機率逐基因交換兩親代扁平化權重向量；(4) <strong>高斯突變（Gaussian Mutation）</strong>：以 15% 機率對權重加入標準差 <code>σ = 0.25</code> 的高斯雜訊，並以 1.5% 機率加入 <code>σ = 0.8</code> 的大尺度擾動以跳脫局部最佳解，最後將權重裁切於 <code>[-5, 5]</code>。
+  </p>
+  <p>
+    在運算加速方面，本研究將逐代理 Python 迴圈改寫為每代快取一次權重張量 <code>(N, fan_in, fan_out)</code>，並以 <code>np.einsum("ni,nio-&gt;no", h, W) + B</code> 執行整代批次前向傳播，大幅降低直譯器開銷。
+  </p>
+
+  <h2>4. 結果 (Result)</h2>
+  <p>
+    在 30 世代（<code>pop_size = 60</code>、<code>seed = 42</code>）的完整無頭訓練實驗中，總運算時間僅 <strong>12.01 秒</strong>（平均每代 0.40 秒）。圖 1 顯示適應度隨世代的演進趨勢：族群平均適應度從第 1 代的 <strong>76.15</strong> 穩步提升至第 30 代的 <strong>116.37</strong>，且整體線性趨勢明顯向上；單代最高適應度於第 27 代達到峰值 <strong>274.90</strong>，第 30 代仍維持 <strong>272.90</strong>（存活 <code>2,079</code> 步、收集 <code>3</code> 枚金幣）。
+  </p>
+
+  <div class="figure">
+    <img src="fig1_fitness_curve.png" alt="Fitness Progression" />
+    <div class="caption">圖 1：30 個世代之當代最佳適應度（藍線）與族群平均適應度（綠線及趨勢虛線）變化曲線。</div>
+  </div>
+
+  <p>
+    為驗證模型泛化能力而非僅記憶訓練關卡，我們使用訓練完成的最佳模型（<code>models/best_ai.npz</code>）於 10 個未見過的測試隨機種子（<code>seed = 201–210</code>）進行單人獨立評估，並與隨機動作基準（Random Baseline）比較，結果彙整於表 2 與圖 2。
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>模型 / 策略</th>
+        <th>平均存活步數 (Mean ± SD)</th>
+        <th>平均收集金幣數</th>
+        <th>平均適應度分數 (Mean ± SD)</th>
+        <th>相對效能提升</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>隨機基準 (Random Baseline)</td>
+        <td>395.3 ± 186.0 步 (6.6 秒)</td>
+        <td>0.40 枚</td>
+        <td>54.29 ± 30.15</td>
+        <td>1.00× (基準)</td>
+      </tr>
+      <tr>
+        <td><strong>神經演化 AI (Neuroevolution)</strong></td>
+        <td><strong>1,616.7 ± 551.7 步 (26.9 秒)</strong></td>
+        <td><strong>2.70 枚</strong></td>
+        <td><strong>241.93 ± 107.68</strong></td>
+        <td><strong>4.46× 適應度 / 4.09× 存活</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="fig2_comparison.png" alt="Survival Steps and Unseen Test Comparison" />
+    <div class="caption">圖 2：（左）各世代最大存活步數變化；（右）10 個未見過測試種子下，隨機基準與神經演化 AI 之平均適應度比較（誤差線為標準差）。</div>
+  </div>
+
+  <h2>5. 討論 (Discussion)</h2>
+  <ol>
+    <li><strong>動態種子評估帶來的世代波動與泛化增益：</strong>由圖 1 可觀察到，部分世代的最佳適應度會出現短暫回落（例如第 9 代 156.14、第 24 代 231.50），主因為每代皆切換不同隨機種子（<code>seed = 42 + gen</code>），某些種子會出現連續相鄰地板同時警告的較難地形。然而正因跨代更換關卡種子，演化出的策略未對單一地圖死背路徑，進而在未見過的測試種子（<code>201–210</code>）上仍能維持 <strong>241.93</strong> 的高平均分數。</li>
+    <li><strong>獎勵塑形對行為模式的影響：</strong>適應度函數中金幣獎勵（+25.0 分，相當於存活 250 步）有效驅動 AI 主動離開安全角落去追逐金幣；但這也帶來較高的標準差（±107.68），部分測試局中 AI 為搶奪高風險區的金幣而錯失落腳點。未來可嘗試引入多目標評估或將單代評估次數擴增為多個種子取平均，以進一步降低策略變異度。</li>
+    <li><strong>向量化計算與工程實務：</strong>透過 <code>np.einsum</code> 批次推論與快取權重張量，60 個體 × 30 世代的訓練從數十秒縮短至 12 秒內完成，使超參數探索與即時視覺化演示更加流暢。整體實驗證實，即使不依賴深度強化學習的複雜架構，輕量級神經演化即可在動態生存遊戲中快速收斂並展現穩健的避險與資源收集能力。</li>
+  </ol>
+
+</body>
+</html>

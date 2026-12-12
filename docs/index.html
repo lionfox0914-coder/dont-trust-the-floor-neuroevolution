@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Trust the Floor — Neuroevolution AI</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      padding: 28px 16px 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+    .section {
+      margin-top: 40px;
+    }
+    .section h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .chart-card img {
+      width: 100%;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+    }
+    .chart-caption {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      text-align: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 800px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #10141e;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "Consolas", monospace;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">v0.1 Release · Neuroevolution AI</div>
+      <h1>Don't Trust the Floor</h1>
+      <p class="subtitle">
+        結合前饋神經網路（MLP）與遺傳演算法（Genetic Algorithm）的 2D 動態生存平台遊戲 AI，
+        透過 <code>np.einsum</code> 批次向量化推論，在無梯度更新下自主學會躲避崩塌地板與收集金幣。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="neuroevolution_paper.pdf" target="_blank">閱讀研究小論文 (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/lionfox0914-coder/dont-trust-the-floor-neuroevolution" target="_blank">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/lionfox0914-coder/dont-trust-the-floor-neuroevolution/releases/tag/v0.1" target="_blank">Release v0.1</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">4.46×</div>
+        <div class="stat-label">未見測試集適應度提升 (241.9 vs 54.3)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">4.09×</div>
+        <div class="stat-label">平均存活步數提升 (1,616.7 步)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">12.01s</div>
+        <div class="stat-label">30 世代 × 60 代理無頭訓練耗時</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">723</div>
+        <div class="stat-label">MLP (15→24→12→3) 可演化參數</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>即時互動模擬預覽 (Web Demo)</h2>
+      <div class="card">
+        <canvas id="demoCanvas" width="800" height="320"></canvas>
+        <p class="chart-caption">示意動畫：安全地板（綠）→ 警告閃爍（橘/紅）→ 崩塌岩漿坑，AI 代理（藍/金）即時偵測並跳躍閃避。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>實驗結果與學習曲線</h2>
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <img src="fig1_fitness_curve.png" alt="Fitness Progression Curve" />
+          <div class="chart-caption">圖 1：30 個世代之最佳與族群平均適應度演進曲線</div>
+        </div>
+        <div class="card chart-card">
+          <img src="fig2_comparison.png" alt="Unseen Test Comparison" />
+          <div class="chart-caption">圖 2：各世代最大存活步數與 10 個未見測試種子基準比較</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>本機快速啟動 (uv)</h2>
+      <pre>uv sync --no-editable
+uv run --no-sync python -m dont_trust_the_floor.train --generations 30 --pop-size 60
+uv run --no-sync python -m dont_trust_the_floor.play --mode ai --model models/best_ai.npz</pre>
+    </section>
+
+    <footer>
+      Don't Trust the Floor — Neuroevolution AI · Built with Python 3.11, NumPy, Pygame &amp; uv
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("demoCanvas");
+    const ctx = canvas.getContext("2d");
+    const TILES = 10;
+    const TW = canvas.width / TILES;
+    const FLOOR_Y = 240;
+    const tiles = Array.from({ length: TILES }, () => ({ state: 0, timer: 0 }));
+    const agents = Array.from({ length: 12 }, (_, i) => ({
+      x: 120 + i * 48,
+      y: FLOOR_Y - 28,
+      vy: 0,
+      vx: (i % 2 === 0 ? 1 : -1) * 2.2,
+      best: i === 0
+    }));
+    let tick = 0;
+
+    function loop() {
+      tick++;
+      if (tick % 45 === 0) {
+        const safe = tiles.map((t, i) => (t.state === 0 ? i : -1)).filter((i) => i >= 0);
+        if (safe.length > 3) {
+          const idx = safe[Math.floor(Math.random() * safe.length)];
+          tiles[idx].state = 1;
+          tiles[idx].timer = 65;
+        }
+      }
+      for (const t of tiles) {
+        if (t.state === 1 && --t.timer <= 0) { t.state = 2; t.timer = 90; }
+        else if (t.state === 2 && --t.timer <= 0) { t.state = 0; }
+      }
+
+      ctx.fillStyle = "#10141e";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(0, canvas.height - 26, canvas.width, 26);
+
+      tiles.forEach((t, i) => {
+        if (t.state === 2) return;
+        ctx.fillStyle = t.state === 0 ? "#38bd78" : (t.timer < 22 && Math.floor(tick / 4) % 2 === 0 ? "#ef4444" : "#f59e0b");
+        ctx.fillRect(i * TW + 3, FLOOR_Y, TW - 6, 18);
+      });
+
+      for (const a of agents) {
+        const ti = Math.max(0, Math.min(TILES - 1, Math.floor((a.x + 11) / TW)));
+        if (tiles[ti].state !== 0 && a.y >= FLOOR_Y - 29) {
+          a.vy = -8.5;
+          a.vx = ti < TILES / 2 ? 2.8 : -2.8;
+        }
+        a.x += a.vx;
+        if (a.x < 10 || a.x > canvas.width - 32) a.vx *= -1;
+        a.vy += 0.45;
+        a.y += a.vy;
+        if (a.y >= FLOOR_Y - 28 && tiles[ti].state !== 2) {
+          a.y = FLOOR_Y - 28;
+          a.vy = 0;
+        } else if (a.y > canvas.height) {
+          a.y = FLOOR_Y - 28;
+          a.vy = 0;
+          a.x = 380;
+        }
+        ctx.fillStyle = a.best ? "#facc15" : "rgba(56, 189, 248, 0.55)";
+        ctx.fillRect(a.x, a.y, 22, 28);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
